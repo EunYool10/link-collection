@@ -46,6 +46,8 @@
   .arrow { color:var(--arrow); font-size:18px; }
   .page-copy { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:48px; margin-top:14px; padding:0 16px; border:0; border-radius:13px; background:transparent; color:var(--muted); font:inherit; font-size:14px; cursor:pointer; }
   .page-copy:hover { background:var(--soft); color:var(--ink); }
+  a.page-copy { margin-top:0; text-decoration:none; }
+  .page-copy[hidden] { display:none; }
   .page-copy svg { width:17px; height:17px; flex:none; }
   footer { margin-top:18px; text-align:center; color:var(--faint); font-size:11px; letter-spacing:.04em; }
   .picker { width:min(calc(100% - 32px), 400px); max-width:none; padding:0; border:1px solid var(--line); border-radius:20px; background:var(--sheet); color:var(--ink); box-shadow:0 24px 60px var(--sheet-shadow); }
@@ -92,6 +94,7 @@
     </a>
   </nav>
   <button class="page-copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg><span class="label" aria-live="polite">이 페이지 링크 복사</span></button>
+  <a class="page-copy" id="apk-link" href="https://eunyool10.github.io/DevelopmentSpecification/apk/linkcollection.apk" download hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg><span>안드로이드 앱 받기</span></a>
   <footer>© 2026 EunYool</footer>
 </main>
 <dialog class="picker" id="pick-instagram" tabindex="-1" aria-labelledby="pick-instagram-title">
@@ -168,6 +171,10 @@
     });
   }
   bindCopy(document.querySelector('.page-copy'), PAGE_URL, '링크를 복사했어요');
+  // 안드로이드 앱 받기: 이미 앱으로 열었거나 iPhone·iPad이면 숨깁니다.
+  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var inApp = matchMedia('(display-mode: standalone)').matches || document.referrer.indexOf('android-app://') === 0;
+  document.getElementById('apk-link').hidden = isIOS || inApp;
   document.querySelectorAll('.id-copy').forEach(function (btn) {
     if (!btn.dataset.copy) return;
     btn.hidden = false;
